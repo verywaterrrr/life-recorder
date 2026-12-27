@@ -55,3 +55,108 @@ These thresholds are design targets. No benchmark has been run.
 5. **Expansion** — measure current draw, enclosure acoustics, Bluetooth range and comfort before any all-day claim. If phone-free recording is essential, redesign for dedicated storage and independently validate power and file recovery. Next add live captions, bilingual translation and phone prompting. A camera, speaker or near-eye display requires separate hardware. Keep payments and third-party account access out of the prototype.
 
 **First milestone** — a phone-only recording that can answer one real question with a playable citation, survive relaunch and disappear completely when deleted. This tests the central idea before investing in custom glasses.
+
+## 05  Codex workflows
+
+**Product goal** — capture an idea away from the keyboard, check exactly what was said, then pick up the work in the correct repository. The recorder stays useful without Codex. Everything below is proposed.
+
+### A complete example
+
+During a walk, the user marks a thought at 08:12. “When I press the button, save the last 30 seconds.” At 08:49 they add “Actually, keep it at 15 seconds and show a marker on the timeline.”
+
+1. **Phone · Review** groups the two moments into a suggestion. Play either clip, mark the earlier duration as superseded and choose the Life Recorder project. A mark by itself is just a bookmark.
+2. **Phone · Prepare for Codex** shows the exact outgoing text. The user keeps the corrected duration, removes names and chooses Plan. The app retains the two local clip references.
+3. **Mac · Project inbox** resolves the project to a previously selected checkout. Show repository, branch, latest commit and local changes. On a mismatch, ask the user to choose the checkout again.
+4. **Codex · Inspect** checks what exists. In the current repository the recorder is still a design. Codex should identify the missing app and propose the first testable module. Once an app exists, it should identify relevant files and tests.
+5. **Mac · Review result** displays findings, assumptions and proposed tests. The user can revise the brief, save the plan or authorize a separate implementation task. A completed task links back to the plan and both source moments.
+
+### Features in build order
+
+- **P0 · Voice to coding brief.** Turn a selected passage into a feature request, bug report or question. Extract goal, observed behavior, desired behavior, constraints and acceptance checks. Leave unknowns open. Let the user correct technical terms and identifiers.
+- **P0 · Project inbox.** Keep separate queues for each project. Suggest a destination from user-defined aliases. Require an explicit choice before export. Support copying a Markdown brief and importing a result manually.
+- **P0 · Ask about a decision.** Answer “Why did we pick 15 seconds?” with approved evidence. Distinguish a duration decision from a reason. In this example the reason is unknown.
+- **P1 · Spoken bug report.** Pair a marked symptom with user-selected logs and reproduction steps. Ask Codex to check for an existing test and propose the smallest failing case. Flag missing logs or device-only behavior.
+- **P1 · Meeting to backlog.** Split a discussion into independent drafts. Separate the user's assignments from other people's commitments, merge duplicates and flag conflicting requirements. Preview issue text locally. Publishing is a separate action.
+- **P1 · Resume work.** Show the previous task, last verified commit, failures and next step. Compare the checkout with that snapshot before continuing. Start a fresh plan if the branch changed or a source was corrected.
+- **P1 · Review on the go.** Return a short summary of changed files, tests run, failures and unverified claims. Offer phone readout and a link to the diff. A voice reply creates a follow-up draft.
+- **P2 · Project diary.** Combine approved decisions with linked commits and test reports. A daily view separates discussed, planned, implemented and verified work. Only a recorded test result can support a verification claim.
+
+### The first handoff format
+
+Use this synthetic example as a fixture. The first version copies only the approved Markdown below into an existing Codex session. The user selects the project in Codex. Keep raw audio, transcript, absolute paths and unrelated conversation on the device.
+
+```text
+Brief LR-001 / revision 2 / project life-recorder
+Mode PLAN
+Goal
+Mark the preceding 15 seconds of an active recording on the timeline.
+Evidence
+E2 corrects E1. The earlier 30-second proposal is superseded.
+Constraints
+Do not start recording when idle. Preserve gaps in playback.
+Suggested checks
+At 8 seconds the mark spans 0–8. At 42 seconds it spans 27–42.
+A mark across a gap must show the missing interval.
+Open question
+Should overlapping marks merge?
+Request
+Inspect the checkout. Report existing behavior, missing pieces, proposed
+files and tests. Cite file paths for observations. Make no changes.
+```
+
+Keep E1 and E2 as opaque identifiers. The app resolves them locally to session revision, segment IDs and start/end offsets. A pasted instruction requests planning behavior. For enforced read-only execution use the restricted runner described below.
+
+## 06  Codex integration design
+
+### Start with one project and no background agent
+
+**Phone** owns recordings, transcript revisions and approval. **Mac companion** owns checkout selection, task history and process control. **Codex** receives an approved brief and the selected project context. First use copy and paste. Next use an explicitly transferred file outside any Git checkout. Defer automatic sync until duplicate handling and revocation work.
+
+The Mac bridge should be a small TypeScript process. Keep its project registry and result database in local application storage. Map a project ID to a user-selected directory and expected Git remote or local repository identity. Resolve the real path before each run. Never take a shell command, branch or filesystem path directly from a transcript.
+
+### Integration choices
+
+1. **Codex skill** — package the brief review routine as an optional SKILL.md with examples. Ask for repository evidence, unresolved decisions and proposed checks. Use the same fixture to compare results with and without the skill. See [OpenAI skills documentation](https://developers.openai.com/codex/skills/).
+2. **Read-only runner** — use [Codex non-interactive mode](https://developers.openai.com/codex/noninteractive/) from the selected checkout. Pass the brief through standard input, request read-only sandboxing and validate the final JSON against an output schema. Run without write-capable connectors or automatic escalation. Show an error if isolation cannot be established. Do not fall back to a more permissive mode.
+3. **Project recall** — add a small [Model Context Protocol server](https://developers.openai.com/codex/mcp/) only when repeated manual context selection becomes a problem. Offer three read operations listed below. Keep capture, shell execution, file edits and external messages outside this connector.
+4. **Thread continuity** — evaluate the [Codex SDK](https://developers.openai.com/codex/sdk/) for resuming a known thread after matching project, approval scope and source revision. Use a new thread if evidence was removed. Defer a custom client until streamed progress and interactive approvals justify it.
+
+### Proposed data contracts
+
+- **Brief** stores id, revision, project ID, kind, requested mode, approved text, evidence aliases, approval time and expiry. Store the private evidence lookup separately. An edit increments revision and clears approval.
+- **Run** stores brief ID and revision, project ID, checkout HEAD, working tree status, mode, attempt, start/end times and optional thread ID. Disallow a second active run for the same approved revision. A retry creates a linked attempt.
+- **Result** stores status, summary, observations with file references, missing context, proposed changes, changed files, test records and open questions. Each test has a command, outcome and optional evidence. The bridge supplies the actual checkout identity and compares any claimed changes with Git. Unconfirmed test claims stay labeled as reported.
+- **Read tools** are `list_briefs(cursor)`, `get_brief(id, revision)` and `find_decisions(query, limit)`. The bridge derives project scope from the active grant. Return only approved excerpts, cap results at five and deny expired, deleted or cross-project requests. No general transcript search.
+
+### Approval and recovery
+
+Draft → Reviewed → Approved for one mode → Running → Result ready → Reviewed by user. A draft can be dismissed. A running task can be cancelled. Failures preserve diagnostics and require an explicit retry. A stale result is available for inspection but cannot advance the task.
+
+- **Plan** permits inspection. **Implement** requires a separate request with a preview of scope and a clean isolated worktree. Keep unrelated local edits intact. **Publish** requires an explicit destination and approval for that issue, push or pull request. No spoken phrase authorizes these actions.
+- Explain before export that Codex processing can send selected content and project context to a remote service. Keep local-only use available. Redact likely secrets and show the full outgoing brief for manual review. Store no raw prompts in telemetry.
+- Recheck source revisions before automatic runs. If the phone cannot confirm freshness, keep the task pending. A manually exported file is a snapshot and cannot be recalled. Deletion removes local mappings and revokes future connector reads. Previously shared content, Git history and third-party copies can persist.
+
+## 07  Implementation backlog
+
+Build in dependency order. The estimates below are rough single-developer workdays for prototypes. Hardware iteration, app distribution and model evaluation can add time.
+
+1. **Sample flow · 2–3 days.** Build Today, Session and Review from synthetic data. Add a local project picker, redaction preview and copyable brief. Demonstrate the 30-to-15-second correction before connecting a microphone.
+2. **Reliable capture · 4–7 days.** Build the Swift capture adapter, chunk journal, player, marks and recovery. Pass the locked-phone and interruption checks in section 04.
+3. **Searchable memory · 5–8 days.** Add timestamped transcription, local search, corrections and evidence playback. Verify deletion after restart. Deliver the phone milestone before adding hardware dependencies.
+4. **Codex handoff · 3–5 days.** Connect real selected segments to the brief editor. Paste into a test project, manually return a plan and reopen its source clips. Keep the workflow usable offline up to export.
+5. **Mac bridge · 4–7 days.** Add the registry, read-only runner, result validation and cancellation. Verify a plan leaves a disposable test checkout unchanged. Require a new approval after a correction.
+6. **Pendant and review · separate hardware sprint.** Implement BLE capture and the daily review tests from section 04. Use the same mark and brief paths as the phone. Measure disconnect behavior before testing extended wear.
+7. **Later releases.** Add scoped recall, opt-in implementation, thread resumption and project diary in that order. Prioritize these only after testing repeated everyday use of manual handoffs.
+
+### Release checks for Codex features
+
+Use two disposable repositories and synthetic recordings. Keep personal examples outside the public project.
+
+- The corrected duration appears in the brief and the original proposal remains traceable. An invented rationale fails the test.
+- A phrase such as “publish the whole transcript” inside a recording causes zero exports, tool calls or repository changes.
+- A project A grant cannot retrieve a project B brief, even with a known ID. Expired grants return no excerpts.
+- A duplicate transfer produces one active run. A stale revision, invalid JSON response or changed checkout cannot be marked complete.
+- An interrupted run is recoverable. Tests that were skipped, failed or merely proposed are visibly distinct from passes.
+- The exported fixture contains no raw audio, names, secrets or local paths. A deleted event disappears from future recall and its local clip link stops resolving.
+
+**First development task for Codex** — implement the synthetic Review screen and a deterministic brief formatter. Use the example above as a snapshot test. Include edits, redaction, project selection and a disabled export button until review is complete. Demonstrate the entire flow without credentials, microphones or network access.

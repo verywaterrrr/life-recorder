@@ -6,6 +6,14 @@ A wearable microphone pendant and a design for a personal memory app. The goal i
 
 **Prototype status** — V4 includes an editable enclosure, STL files, product research and a software design. The firmware and phone app are planned. The enclosure has passed digital geometry checks only. Physical fit, battery operation and audio quality remain untested.
 
+## From a voice note to a Codex task
+
+The planned workflow turns selected moments into an editable coding brief. Review the wording, choose a project and ask Codex for a read-only plan. Link the result back to the source clips so decisions can be checked later.
+
+- [Codex features and sample brief](output/v4/Software.md#05--codex-workflows)
+- [Mac integration and permissions](output/v4/Software.md#06--codex-integration-design)
+- [Implementation backlog and acceptance tests](output/v4/Software.md#07--implementation-backlog)
+
 ## Explore the project
 
 - [Software architecture and build plan](output/v4/Software.md) covers phone recording, Bluetooth transport, multilingual transcription, retrieval and privacy.
@@ -30,6 +38,6 @@ The [geometry report](output/v4/geometry-check.txt) lists the tested envelopes. 
 
 ## First software milestone
 
-Record a consented session on a phone, ask a question, play the supporting clip and verify that deleting the session removes its local search results. The pendant comes next.
+Record a consented session on a phone, ask a question, play the supporting clip and verify that deleting the session removes its local search results. The first Codex handoff uses the phone recording before the pendant is connected.
 
 This independent project has no affiliation with RayNeo.
