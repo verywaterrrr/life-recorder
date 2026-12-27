@@ -1,0 +1,9 @@
+A|RayNeo iO companion app and release history through 1.1.6|https://apps.apple.com/cn/app/%E9%9B%B7%E9%B8%9F-ai-%E7%9C%BC%E9%95%9C/id6757910500
+B|RayNeo AR companion app and release history through 3.0.9|https://apps.apple.com/cn/app/%E9%9B%B7%E9%B8%9Far%E7%9C%BC%E9%95%9C/id6446012674
+C|RayNeo X3 Pro global specifications|https://www.rayneo.com/products/x3-pro-ai-display-glasses
+D|雷科技 · iO field test and 15-second rewind|https://www.leikeji.com/article/81256
+E|VR陀螺 via OFweek · V4 capture and AI tests|https://wearable.ofweek.com/2026-06/ART-8330-5017-30689899.html
+F|36Kr via Sina · iO launch and gesture controls|https://finance.sina.com.cn/stock/t/2026-08-22/doc-inipeyik0526656.shtml
+G|IT之家 · V3 summer firmware update|https://www.ithome.com/0/866/094.htm
+H|澎湃 · V3 hands-on review|https://www.thepaper.cn/newsDetail_forward_30119146
+I|RayNeo China · companion app compatibility|https://www.rayneo.cn/support.html

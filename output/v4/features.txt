@@ -1,0 +1,75 @@
+#Capture and memory
+iO|A|Core|AI recording|Start a dedicated recording, see elapsed time, mark moments and play long sessions. V4 also supports AI recording [B].
+iO|A|Core|Session library|Import recordings to the phone and rename recording, subtitle and translation sessions.
+iO|A|Core|Transcription|Produce multilingual text, distinguish speakers and copy selected passages.
+iO|A|Core|AI review|Choose a summary model and extract key points, tasks and review notes.
+iO|A|Next|全天智記|Enable authorized background capture, organize conversation into events and use place and calendar context.
+iO|A|Core|Event timeline|Show chronological cards, overview and highlights. End an event manually or delete it after confirmation.
+iO|A|Core|Chapters|Split original records by topic and locate chapters by title or time.
+iO|A|Core|Daily diary|Turn events into a narrative and notify when event or diary processing finishes.
+iO|A|Next|My day|Filter event categories, inspect charts and view a day map with named places and time zone context.
+iO|A|Core|Export|Share summaries as long images or export memory data.
+iO|A|Next|Personal vocabulary|Supply names and specialist terms to improve recognition.
+iO|A|Later|Voice enrollment|Register the wearer’s voice to improve attribution.
+iO|A|Next|Media filtering|Detect playback from media to reduce false memories.
+iO|A|Core|Live Rewind|Revisit recent speech. One hands-on test describes 15 seconds via the crown [D].
+iO|A|Core|Ask about an event|Inspect data sources and question the assistant about a specific summary.
+iO|A|Later|Memory portal|Grant another assistant access to seven days of records.
+V3|B G|Next|AI memo|Add reminders by speech or app, hear timed alerts and request a combined spoken briefing.
+V4|B|Next|Mixed speech|Release fixes cover Chinese and English summary generation, timeouts and spoken stop commands for audio or video.
+#Conversation and productivity
+iO|A|Core|Recall|Ask questions against memory, continue a conversation and resolve time references.
+iO|A|Next|Shared conversation|Combine glasses and app chat, search by date or keyword and edit and resend prompts.
+iO|A|Next|Chat controls|Select, copy or share text and keep the screen awake during a response.
+iO|A|Next|有問必答|Offer live help with terms and places, web lookup and translated fact cards.
+iO|A|Next|Review companion|Offer follow-up discussion while reading summaries in mainland China.
+iO|A|Core|Suggested actions|Extract assignee and time. Show editable task or calendar suggestions in chat.
+iO|A|Next|Task management|Add appointments, modify or complete tasks and remove tasks by voice.
+iO|A|Next|Calendar integrations|Connect Google and Microsoft calendars and task services. Support email on the domestic dashboard.
+iO|A|Later|Office assistants|Start and follow work through WorkBuddy, Doubao Work and Qwen Office in mainland China.
+iO|A|Later|Skills|Use Amap local rankings and Tongcheng travel services. Assistant can account for current app state.
+V3|B|Later|Assistant options|Use China Mobile Jiutian, create and share agents, customize speed and voice, and build image generation agents.
+V4|B E|Next|Hands free assistant|Wake by voice, ask about weather or surroundings, launch or switch agents and batch select history.
+X3 Pro|C|Later|Visual assistant|Global product combines Gemini with camera input and a binocular display.
+#Translation and presentations
+iO|A|Next|Live captions|Choose whether to display the wearer’s speech and compare source and translation side by side.
+iO|A|Next|Automatic languages|Detect over 40 languages, suppress duplicate same-language text and translate selected pairs in both directions.
+iO|A|Next|Offline packs|Download transcription and translation models, use the phone microphone and play translations with selectable voices.
+iO|A|Next|Session controls|Choose engine, input and language. Review history by dial, clear text automatically and raise head to inspect status.
+iO|A|Next|Teleprompter|Load large scripts, adjust text size and width, control progress with volume keys and resume reading.
+iO|A|Next|Speech following|Scroll with online speech recognition or downloaded local resources on iOS 26 or later.
+X3 Pro|B C|Later|On-lens tools|Sync prompt position to phone, transcribe and translate as text or audio. Global listing names 14 languages including Cantonese.
+V4|E|Next|Translation by voice|Request translation from the assistant while moving.
+#Navigation and glanceable information
+iO|A|Next|Dashboard|Check schedule, tasks, multi-city weather and world clocks, health, stocks and ETFs.
+iO|A|Later|News and trips|View mainland news sections, flight updates and Amap ride progress.
+iO|A|Later|Navigation|Search destinations, plan walks or rides, use home or work shortcuts and reroute after changes.
+iO|A|Later|Map integration|Project Amap routes, switch cross-border services and correct arrow drift in the mainland version.
+iO|A|Later|Notifications|Forward by source with grouped settings, icon categories, reply permissions and troubleshooting.
+X3 Pro|B C|Later|Heads-up guidance|View navigation and phone notifications. Chinese releases add Amap ride hailing.
+#Camera and audio
+V3|B G|Later|Quick capture|Trigger a photo with a short command. Updates tune exposure, skin tone and video color.
+V4|E|Later|First-person video|Record landscape or portrait, apply electronic and horizon stabilization. Review reports 3 min at 2.5K or 9 min at 1440p.
+V4|B|Later|Photo processing|Capture Live Photos and enhance resolution, HDR and cover consistency.
+V4|E|Watch|Awesome Mode|Review describes a planned exclamation-triggered photo or 15-second clip. Release status unconfirmed.
+V / X app|B|Later|Media hub|Use Wi-Fi hotspot transfer, view, edit, save or share photos and transfer call recordings. Model coverage varies.
+V4|B|Later|Album import|Track photo and video transfer, automatic saving and sort order.
+V3 / V4|B|Later|Music and sound|QQ Music integration and audio fin settings. V3 also gained LAN media transfer.
+X3 Pro|C|Later|Camera capture|Record the wearer’s view with integrated camera controls.
+#Controls and ecosystem
+iO|D F|Later|Physical interaction|Turn or press crown, raise head to wake, nod to confirm or shake to cancel.
+iO|A|Later|Display settings|Toggle adaptive brightness and sync language, time, date and unit conventions.
+iO|A|Core|Device lifecycle|Pair, unbind and reconnect. Vendor also offers cloud binding sync and resumable software updates.
+iO|A|Later|RayNeo Park|Install third-party experiences and develop and debug apps with SDK mode.
+iO|A|Later|Screen-off play|Run mini games, a virtual pet and a pinball leaderboard.
+V / X app|B|Core|Device panel|Pair over Bluetooth, check battery and network, configure Wi-Fi, adjust volume and gestures, update firmware.
+V3 / V4|B|Later|Device switching|Switch paired V3 and X3 devices or use V4 dual connections. V3 adds Apple Watch quick control.
+X3 Pro|B C|Later|Alternative inputs|Use watch gestures for launching apps and waking the assistant, phone air mouse or voice controls.
+X3 Pro|B C|Later|Apps and games|Global Android virtual environment supports social apps. Chinese release notes add two AR games and JD visual shopping.
+X3 Pro|B|Later|Alipay|Launch via voice or configured shortcut, then use QR or terminal and voice verification. Requires compatible firmware and service.
+V4|B|Later|Parking payment|Use Alipay for parking with AROS 2.2.93 or later and eligible service access.
+V3|B|Later|Community|Open the user community from the app and discover shared agents.
+#Additional V3 field observations
+V3|H|Later|Camera controls|Short or long press for photos and clips, visible capture indicator and automatic orientation correction.
+V3|H|Later|Visual translation|Read a menu through the camera, navigate categories by voice and inspect translated detail in the app.
+V3|H|Later|Audio and calls|Answer calls, request music, control Bluetooth playback by touch and use KuGou in the tested release.

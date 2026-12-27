@@ -1,0 +1,8 @@
+shell [36.  55.5 16. ] mm 8.79 cm3
+lid [36.         50.          3.29999995] mm 3.31 cm3
+Clear of both printed parts: pack
+Clear of both printed parts: pcb
+Clear of both printed parts: button
+Clear of both printed parts: plug
+Clear of both printed parts: light
+Clear of both printed parts: stem
